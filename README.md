@@ -1,11 +1,9 @@
 # Nuestro cielo
 
-Une las ocho estrellas en orden y descubre una frase palabra a palabra. Puedes repetir el recorrido.
-
-Abre `index.html` directamente en el navegador. Usa el tacto o Tab y Enter para los botones. Recarga para empezar de nuevo.
+Traza la figura deslizando el dedo en orden por las ocho estrellas. También se pueden tocar por separado o activar con Tab y Enter. Al terminar, pide otro deseo para ver los demás mensajes.
 
 ## Edición
 
-Escribe ocho palabras en `palabras`, separadas por un espacio. `puntos` contiene las coordenadas de cada estrella. El CSS, las ilustraciones y el JavaScript están dentro de `index.html`. Guarda en UTF-8 y prueba en móvil antes de subir el cambio a `main`. GitHub Pages usa la raíz de esa rama.
+Edita las frases de `deseos`. `puntos` define el recorrido en coordenadas SVG.
 
-Sin dependencias, cookies ni analítica. Todo lo que subas al repositorio será público.
+Los estilos, ilustraciones y controles viven en `index.html`. Guarda en UTF-8 y publica desde la raíz de `main` en GitHub Pages. Usa Tab y Enter o la pantalla táctil. Se respeta la preferencia de movimiento reducido. El repositorio es público, evita datos privados.

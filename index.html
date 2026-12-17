@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-version="2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nuestro cielo</title>
@@ -44,13 +44,26 @@ h1{margin:14px 0;font-style:italic}
 #hills{height:23%}
 main{padding-bottom:8vh}
 
+#map{touch-action:none;user-select:none;-webkit-user-select:none}
+#heart{opacity:0;transform-origin:50% 50%;transition:opacity 1s}
+#map.full #heart{opacity:1;animation:pulse 2s ease-in-out infinite alternate}
+#map.full:after,#map.full:before{content:'';position:absolute;top:-7%;left:84%;width:26%;height:2px;background:linear-gradient(to right,white,transparent);transform:rotate(-28deg);animation:shoot 2.4s ease-in both;pointer-events:none}
+#map.full:after{top:32%;left:93%;animation-delay:.65s}
+@keyframes shoot{from{opacity:0}33%{opacity:1}to{opacity:0;transform:translate(-350%,28vh) rotate(-28deg)}}
+@keyframes pulse{to{transform:scale(1.04);filter:drop-shadow(0 0 3px #ffd7ab)}}
+body{overflow-x:hidden}
+#guide{font:italic 19px Georgia}
+#msg{min-height:3.9em}
+@media(prefers-reduced-motion:reduce){#map.full:before,#map.full:after{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <body>
 <div id="sky" aria-hidden="true"></div>
-<main><small>✦ &nbsp; Constelación de dos &nbsp; ✦</small><h1>Nuestro cielo</h1><p id="guide">Une las estrellas en orden, del 1 al 8.</p>
-<div id="map"><svg viewBox="0 0 100 70" aria-hidden="true"><polyline id="lines" fill="none" stroke="#ffe4a3" stroke-width=".55" /></svg></div>
-<p id="msg" aria-live="polite">Empieza por la estrella 1.</p><button id="reset">Volver a trazar</button></main>
+<main><small>✦ &nbsp; Constelación de dos &nbsp; ✦</small><h1>Nuestro cielo</h1><p id="guide">Hay algo que me guardé anoche.</p>
+<div id="map"><svg viewBox="0 0 100 70" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#fff8c0" stop-opacity=".8"/><stop offset="1" stop-color="#fe709e" stop-opacity=".15"/></radialGradient></defs>
+<path id="heart" d="M50 22C16 -18 -18 29 50 63C118 29 84 -18 50 22" fill="url(#glow)" stroke="#ffe7ac" stroke-width=".35"/>
+<polyline id="lines" fill="none" stroke="#ffe4a3" stroke-width=".55" /></svg></div>
+<p id="msg" aria-live="polite">Pedí un deseo…</p><button id="reset">Pedir otro deseo</button></main>
 <svg id="hills" viewBox="0 0 800 180" preserveAspectRatio="none" aria-hidden="true"><path fill="#20203f" d="M0 0L150 91 210 50 408 154 608 81 651 98 800 10V180H0Z"/><path fill="#10152b" d="M0 83Q279 175 491 148T800 54V180H0Z"/>
 <path transform="translate(0,135) scale(0.45)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(17,136.8737795352714) scale(0.8)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(34,138.74024200155682) scale(0.5)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(51,140.5920989028681) scale(0.8500000000000001)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(68,142.4221187776357) scale(0.55)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(85,144.22315543741144) scale(0.9)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(102,145.98817587258142) scale(0.6)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(119,147.71028771611813) scale(0.95)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(136,149.3827661581261) scale(0.65)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(153,150.9990802060806) scale(1)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(170,152.55291818821388) scale(0.7)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(187,154.03821240045806) scale(1.05)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(204,155.44916280070004) scale(0.75)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(221,156.78025965782138) scale(0.45)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(238,158.0263050670808) scale(0.8)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(255,159.1824332478208) scale(0.5)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(272,160.2441295442369) scale(0.8500000000000001)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(289,161.20724805501214) scale(0.55)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(306,162.06802782297285) scale(0.9)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(323,162.82310752154604) scale(0.6)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(340,163.46953858066757) scale(0.95)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(357,164.0047967008854) scale(0.65)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(374,164.42679171069466) scale(1)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(391,164.73387572861284) scale(0.7)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(408,164.92484959812163) scale(1.05)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(425,164.99896757034747) scale(0.75)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(442,164.95594021619496) scale(0.45)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(459,164.79593555656123) scale(0.8)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(476,164.5195784062181) scale(0.5)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(493,164.1279479339235) scale(0.8500000000000001)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(510,163.6225734482908) scale(0.55)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(527,163.0054284258713) scale(0.9)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(544,162.27892280477045) scale(0.6)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(561,161.44589357389134) scale(0.95)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(578,160.50959369455356) scale(0.65)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(595,159.47367939774892) scale(1)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(612,158.34219590663764) scale(0.7)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(629,157.11956164003857) scale(1.05)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(646,155.81055095859816) scale(0.75)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(663,154.42027552101433) scale(0.45)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(680,152.9541643231187) scale(0.8)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(697,151.41794249776396) scale(0.5)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(714,149.81760895830269) scale(0.8500000000000001)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(731,148.159412972959) scale(0.55)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(748,146.44982976156996) scale(0.9)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(765,144.6955352099906) scale(0.6)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(782,142.90337980090263) scale(0.95)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(799,141.080361862826) scale(0.65)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/></svg>
 <footer>Hecho por Emmanuel</footer>
@@ -58,7 +71,13 @@ main{padding-bottom:8vh}
 'use strict';
 const $=s=>document.querySelector(s);
 const puntos=[[50,22],[32,8],[13,15],[11,33],[50,63],[89,33],[87,15],[68,8]];
-const palabras='En cualquier cielo volvería a encontrarte a ti.'.split(' ');
+const deseos=[
+'Que me beses antes de que cambie el semáforo.',
+'Que la próxima luna nos encuentre bajo la misma cobija.',
+'Que nos den las tres hablando bajito en la cocina.'
+];
+let turno=0;
+const map=$('#map');
 for(let j=0;j<195;j++){
  const s=document.createElement('i');
  s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+(1+j%3)+'px;aspect-ratio:1;animation-delay:-'+Math.random()*6+'s';$('#sky').append(s);
@@ -70,8 +89,11 @@ function dibujar(){
  b.className=i<n?'on':i===n?'next':'';
  b.setAttribute('aria-label','Estrella '+(i+1)+(i<n?', unida':''));
  });
- $('#guide').textContent=n===8?'✧  Tu constelación está completa  ✧':'Une las estrellas en orden, del 1 al 8.';
- $('#msg').textContent=n?palabras.slice(0,n).join(' ')+(n===8?'':'…'):'Empieza por la estrella 1.';
+ const palabras=deseos[turno].split(' ');
+ $('#guide').textContent=n===8?'Ahora ya lo sabes, amor.':'Hay algo que me guardé anoche.';
+ $('#msg').textContent=n?palabras.slice(0,Math.ceil(n*palabras.length/8)).join(' ')+(n===8?'':'…'):'Pedí un deseo…';
+ map.classList.toggle('full',n===8);
+ $('#reset').hidden=n!==8;
 }
 puntos.forEach(([x,y],i)=>{
  const b=document.createElement('button');
@@ -79,11 +101,23 @@ puntos.forEach(([x,y],i)=>{
  b.innerHTML='<span>'+(i+1)+'</span>';
  b.onclick=()=>{
  if(i===n){n++;dibujar()}
- else if(n<8)$('#msg').textContent='Ahora toca la estrella '+(n+1)+'.';
+
  };
  $('#map').append(b);
 });
-$('#reset').onclick=()=>{n=0;dibujar();$('#map button').focus()};
+let pointer=null;
+function trace(e){
+ if(n===8)return;
+ const target=map.children[n+1].getBoundingClientRect();
+ if(Math.hypot(e.clientX-target.left-target.width/2,e.clientY-target.top-target.height/2)<target.width*.62){n++;dibujar()}
+}
+map.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ pointer=e.pointerId;map.setPointerCapture(pointer);trace(e);
+};
+map.onpointermove=e=>{if(e.pointerId===pointer)trace(e)};
+map.onlostpointercapture=()=>pointer=null;
+$('#reset').onclick=()=>{turno=(turno+1)%deseos.length;n=0;dibujar();$('#map button').focus()};
 dibujar();
 </script>
 </body></html>
