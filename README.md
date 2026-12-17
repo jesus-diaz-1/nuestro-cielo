@@ -1,9 +1,9 @@
 # Nuestro cielo
 
-Traza la figura deslizando el dedo en orden por las ocho estrellas. También se pueden tocar por separado o activar con Tab y Enter. Al terminar, pide otro deseo para ver los demás mensajes.
+Sigue la estrella iluminada con el dedo, un toque a la vez o pulsando Enter en cada punto. El dibujo se convierte en un avión de papel. Atrapa una de las tres estrellas para elegir una cita ilustrada.
 
 ## Edición
 
-Edita las frases de `deseos`. `puntos` define el recorrido en coordenadas SVG.
+En `finales` edita el título y el texto de cada destino. Las coordenadas de `dots` definen el avión.
 
-Los estilos, ilustraciones y controles viven en `index.html`. Guarda en UTF-8 y publica desde la raíz de `main` en GitHub Pages. Usa Tab y Enter o la pantalla táctil. Se respeta la preferencia de movimiento reducido. El repositorio es público, evita datos privados.
+El archivo `index.html` contiene las ilustraciones y la lógica. Conserva la codificación UTF-8. GitHub Pages sirve la raíz de `main`. Usa Tab y Enter para los botones. Las animaciones respetan la preferencia de movimiento reducido. Evita incluir datos privados en este repositorio público.
