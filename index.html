@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuestro cielo</title>
+<meta name="description" content="Une las ocho estrellas en orden y descubre una frase palabra a palabra. Puedes repetir el recorrido.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;text-align:center;font:17px/1.45 system-ui,sans-serif}
+main{margin:auto;width:100%;padding:32px 16px 16px}
+footer{align-self:flex-end;padding:12px 20px 16px;font:12px system-ui}
+h1,h2,p{margin:0}h1,h2{font:normal clamp(38px,7vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
+small{font:bold 11px/1.6 system-ui;letter-spacing:.2em;text-transform:uppercase}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:0;padding:0;min-height:44px;min-width:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+svg{display:block;width:100%;pointer-events:none}
+dialog{width:min(92%,425px);padding:32px 24px;border:none;color:inherit;background:#fffbef;box-shadow:0 18px 80px #26173536}
+dialog[open]{animation:appear .45s ease-out}
+dialog::backdrop{background:#26163385;backdrop-filter:blur(6px)}
+dialog h2{font-size:36px;margin:14px 0}
+dialog p{font:20px/1.55 Georgia,serif;white-space:pre-line}
+dialog button,.pill{background:var(--ink);color:white;padding:10px 22px;border-radius:30px;margin-top:18px;font:600 15px system-ui}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}}
+
+body{background:radial-gradient(ellipse at 68% 95%,#dc8f96 0,#654778 25%,#242550 56%,#080f27 94%);color:#fff6d9;position:relative;isolation:isolate}
+#sky,#hills{z-index:-1;position:absolute;bottom:0;height:100%}
+#sky{width:100%;overflow:hidden}
+#sky i{position:absolute;background:white;border-radius:100%;animation:shine 4s infinite alternate}
+@keyframes shine{from{opacity:.25}to{opacity:1}}
+h1{margin:14px 0;font-style:italic}
+#map{position:relative;margin:18px auto;width:min(100%,600px,65svh);aspect-ratio:10/7}
+#map button{position:absolute;transform:translate(-50%,-50%);width:12%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font:bold 15px Georgia}
+#map button:before{content:"";position:absolute;inset:6%;background:#fff9ce;clip-path:polygon(50% 0,63% 35%,100% 50%,63% 65%,50% 100%,36% 65%,0 50%,36% 35%);opacity:.65}
+#map button span{position:relative;color:#201735;background:#ffefbf;border-radius:50%;width:23px;line-height:23px}
+#map .on:before,#map .next:before{opacity:1}
+#map .on{filter:drop-shadow(0 0 8px #ffda84)}
+#map .next{outline:1px dashed #ffe398;box-shadow:0 0 26px #ffda8488}
+#map button:focus-visible{outline:3px solid white}
+#map .on span{visibility:hidden}
+#msg{font:italic clamp(22px,4vw,32px)/1.3 Georgia;max-width:500px;margin:auto;min-height:2.7em;text-shadow:0 1px 6px #160e42}
+#reset{text-decoration:underline;font-size:15px}
+#hills{height:23%}
+main{padding-bottom:8vh}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main><small>✦ &nbsp; Constelación de dos &nbsp; ✦</small><h1>Nuestro cielo</h1><p id="guide">Une las estrellas en orden, del 1 al 8.</p>
+<div id="map"><svg viewBox="0 0 100 70" aria-hidden="true"><polyline id="lines" fill="none" stroke="#ffe4a3" stroke-width=".55" /></svg></div>
+<p id="msg" aria-live="polite">Empieza por la estrella 1.</p><button id="reset">Volver a trazar</button></main>
+<svg id="hills" viewBox="0 0 800 180" preserveAspectRatio="none" aria-hidden="true"><path fill="#20203f" d="M0 0L150 91 210 50 408 154 608 81 651 98 800 10V180H0Z"/><path fill="#10152b" d="M0 83Q279 175 491 148T800 54V180H0Z"/>
+<path transform="translate(0,135) scale(0.45)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(17,136.8737795352714) scale(0.8)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(34,138.74024200155682) scale(0.5)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(51,140.5920989028681) scale(0.8500000000000001)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(68,142.4221187776357) scale(0.55)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(85,144.22315543741144) scale(0.9)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(102,145.98817587258142) scale(0.6)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(119,147.71028771611813) scale(0.95)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(136,149.3827661581261) scale(0.65)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(153,150.9990802060806) scale(1)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(170,152.55291818821388) scale(0.7)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(187,154.03821240045806) scale(1.05)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(204,155.44916280070004) scale(0.75)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(221,156.78025965782138) scale(0.45)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(238,158.0263050670808) scale(0.8)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(255,159.1824332478208) scale(0.5)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(272,160.2441295442369) scale(0.8500000000000001)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(289,161.20724805501214) scale(0.55)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(306,162.06802782297285) scale(0.9)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(323,162.82310752154604) scale(0.6)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(340,163.46953858066757) scale(0.95)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(357,164.0047967008854) scale(0.65)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(374,164.42679171069466) scale(1)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(391,164.73387572861284) scale(0.7)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(408,164.92484959812163) scale(1.05)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(425,164.99896757034747) scale(0.75)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(442,164.95594021619496) scale(0.45)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(459,164.79593555656123) scale(0.8)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(476,164.5195784062181) scale(0.5)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(493,164.1279479339235) scale(0.8500000000000001)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(510,163.6225734482908) scale(0.55)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(527,163.0054284258713) scale(0.9)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(544,162.27892280477045) scale(0.6)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(561,161.44589357389134) scale(0.95)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(578,160.50959369455356) scale(0.65)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(595,159.47367939774892) scale(1)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(612,158.34219590663764) scale(0.7)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(629,157.11956164003857) scale(1.05)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(646,155.81055095859816) scale(0.75)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(663,154.42027552101433) scale(0.45)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(680,152.9541643231187) scale(0.8)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(697,151.41794249776396) scale(0.5)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(714,149.81760895830269) scale(0.8500000000000001)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(731,148.159412972959) scale(0.55)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(748,146.44982976156996) scale(0.9)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(765,144.6955352099906) scale(0.6)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(782,142.90337980090263) scale(0.95)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/><path transform="translate(799,141.080361862826) scale(0.65)" fill="#10152b" d="M0 -68L-10 -42H-5L-16 -26H-10L-20 -6H-3V17H4V-6H20L10 -26H16L5 -42H10Z"/></svg>
+<footer>Hecho por Emmanuel</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const puntos=[[50,22],[32,8],[13,15],[11,33],[50,63],[89,33],[87,15],[68,8]];
+const palabras='En cualquier cielo volvería a encontrarte a ti.'.split(' ');
+for(let j=0;j<195;j++){
+ const s=document.createElement('i');
+ s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+(1+j%3)+'px;aspect-ratio:1;animation-delay:-'+Math.random()*6+'s';$('#sky').append(s);
+}
+let n=0;
+function dibujar(){
+ $('#lines').setAttribute('points',puntos.slice(0,n).concat(n===8?[puntos[0]]:[]).join(' '));
+ document.querySelectorAll('#map button').forEach((b,i)=>{
+ b.className=i<n?'on':i===n?'next':'';
+ b.setAttribute('aria-label','Estrella '+(i+1)+(i<n?', unida':''));
+ });
+ $('#guide').textContent=n===8?'✧  Tu constelación está completa  ✧':'Une las estrellas en orden, del 1 al 8.';
+ $('#msg').textContent=n?palabras.slice(0,n).join(' ')+(n===8?'':'…'):'Empieza por la estrella 1.';
+}
+puntos.forEach(([x,y],i)=>{
+ const b=document.createElement('button');
+ b.style.cssText='left:'+x+'%;top:'+y/70*100+'%';
+ b.innerHTML='<span>'+(i+1)+'</span>';
+ b.onclick=()=>{
+ if(i===n){n++;dibujar()}
+ else if(n<8)$('#msg').textContent='Ahora toca la estrella '+(n+1)+'.';
+ };
+ $('#map').append(b);
+});
+$('#reset').onclick=()=>{n=0;dibujar();$('#map button').focus()};
+dibujar();
+</script>
+</body></html>
